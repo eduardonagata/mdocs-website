@@ -4,6 +4,7 @@ import { INITIAL_STATE, MEASURES, TRANSIENT, type DemoState } from './model';
 import { CHAPTERS, TIMING, applyInstant, estimate, typeInto, type Action } from './timeline';
 import { IBeam, PauseIcon, PlayIcon, Pointer } from './icons';
 import AppWindow from './AppWindow';
+import AiWindow from './AiWindow';
 import s from './AppDemo.module.css';
 
 /** Tamanho de projeto da janela; ela é escalada para caber na página. */
@@ -19,7 +20,7 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 
 function snapshot(index: number): DemoState {
   let st = INITIAL_STATE;
   for (const ch of CHAPTERS.slice(0, index)) for (const a of ch.actions) st = applyInstant(st, a);
-  return { ...st, ...TRANSIENT };
+  return index ? { ...st, ...TRANSIENT } : st;
 }
 
 function usePrefersReducedMotion() {
@@ -161,16 +162,6 @@ export default function AppDemo() {
         }
         return;
       }
-      case 'stream': {
-        let acc = '';
-        for (const w of a.text.split(/(?<=\s)/)) {
-          if (!alive()) return;
-          acc += w;
-          patch({ agentText: acc });
-          await sleep((w.length / (a.cps ?? 90)) * 1000);
-        }
-        return;
-      }
       case 'select': {
         const el = target(`text:${a.mark}`);
         if (!el) return;
@@ -274,8 +265,8 @@ export default function AppDemo() {
     if (reduced) {
       // Sem animação: cada capítulo mostra o seu resultado.
       stop();
-      setChapter(4);
-      replace(snapshot(5));
+      setChapter(1);
+      replace(snapshot(2));
       return;
     }
     const vp = viewportRef.current;
@@ -319,6 +310,14 @@ export default function AppDemo() {
           style={{ width: W, height: H, transform: `scale(${scale})`, opacity: scale ? 1 : 0 }}
         >
           <AppWindow state={state} compact={compact} />
+          <AiWindow status={state.ai} />
+          {state.keys && (
+            <div className={s.keys}>
+              {state.keys.map((k) => (
+                <kbd key={k}>{k}</kbd>
+              ))}
+            </div>
+          )}
           <div className={s.cursor} ref={cursorRef}>
             <Pointer />
             <IBeam />

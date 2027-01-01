@@ -106,10 +106,10 @@ export default function HeroTypeset() {
   return (
     <div className={s.root} ref={rootRef}>
       {/* ── Entrada: markdown, como a IA escreve ─────────────── */}
-      <figure className={s.source} onMouseLeave={() => setHovering(false)} aria-label="Markdown escrito pelo agente">
+      <figure className={s.source} onMouseLeave={() => setHovering(false)} aria-label="Texto em markdown, como a IA escreveu">
         <figcaption className={s.sourceHead}>
           <span className={s.fileName}>contrato.md</span>
-          <span className={s.sourceTag}>escrito pelo agente</span>
+          <span className={s.sourceTag}>texto da sua IA</span>
         </figcaption>
         <ol className={s.lines} ref={linesRef}>
           {lines.map((l, n) => (
@@ -137,7 +137,7 @@ export default function HeroTypeset() {
         <span className={s.pressLine}>
           <span key={active} className={s.pulse} />
         </span>
-        <span className={s.pressLabel}>Typst</span>
+        <span className={s.pressLabel}>MarkDocs</span>
       </div>
 
       {/* ── Saída: a folha A4 composta ───────────────────────── */}

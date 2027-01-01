@@ -1,6 +1,6 @@
 import type { SidebarMode, View } from './model';
-import { DOC_NAME } from './document';
 import { IconButton } from './controls';
+import { FILES, FOLDERS } from './Library';
 import {
   ChatsIcon,
   ComposeIcon,
@@ -15,22 +15,23 @@ import {
 } from './icons';
 import s from './Window.module.css';
 
-const RECENT = [
-  ['Proposta de honorários', 'Propostas', 'ontem'],
-  ['Ata de reunião', 'Sem pasta', '10 dez.'],
-  ['Laudo de vistoria', 'Vistorias', '9 dez.'],
-  ['Contrato de prestação de serviços', 'Contratos', '8 dez.'],
-] as const;
-
-const FOLDERS = ['Contratos', 'Propostas', 'Vistorias', 'Arquivados'];
-
-export default function Sidebar({ mode, view, hasDoc }: { mode: SidebarMode; view: View; hasDoc: boolean }) {
-  const files = [...(hasDoc ? [[DOC_NAME, 'Contratos', 'agora'] as const] : []), ...RECENT];
-  const inDoc = view !== 'home' && view !== 'chat';
+export default function Sidebar({
+  mode,
+  view,
+  title,
+  newTarget,
+}: {
+  mode: SidebarMode;
+  view: View;
+  /** Nome do documento aberto, se houver. */
+  title: string | null;
+  newTarget?: string;
+}) {
+  const files = [...(title ? [[title, 'Sem pasta', 'agora'] as const] : []), ...FILES.slice(0, 4)];
   return (
     <aside className={s.sidebar} data-mode={mode}>
       <div className={s.railTop}>
-        <IconButton>
+        <IconButton target={newTarget}>
           <ComposeIcon />
         </IconButton>
       </div>
@@ -40,8 +41,8 @@ export default function Sidebar({ mode, view, hasDoc }: { mode: SidebarMode; vie
         <kbd>⌘F</kbd>
       </div>
 
-      {view === 'home' ? (
-        <div className={s.navRow}>
+      {view === 'library' ? (
+        <div className={s.navRow} data-on="">
           <DocsIcon /> Documentos
         </div>
       ) : (
@@ -50,7 +51,7 @@ export default function Sidebar({ mode, view, hasDoc }: { mode: SidebarMode; vie
             Documentos <RightIcon />
           </div>
           {files.map(([name, folder, when], i) => (
-            <div key={name} className={s.recent} data-t={`recent:${i}`} data-on={(inDoc && i === 0) || undefined}>
+            <div key={name} className={s.recent} data-t={`recent:${i}`} data-on={i === 0 || undefined}>
               <span>{name}</span>
               <small>
                 {folder} · {when}
@@ -71,10 +72,10 @@ export default function Sidebar({ mode, view, hasDoc }: { mode: SidebarMode; vie
       ))}
 
       <div className={s.railFoot}>
-        <span data-on={view === 'home' || undefined}>
+        <span>
           <HomeIcon /> Início
         </span>
-        <span data-on={view === 'chat' || undefined}>
+        <span>
           <ChatsIcon /> Conversas
         </span>
         <IconButton>

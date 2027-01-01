@@ -9,16 +9,15 @@ import { site } from '../data/site';
     <div class="intro">
       <p class="label label--plain eyebrow">
         <span class="dot" aria-hidden="true"></span>
-        Máquina tipográfica · macOS e iOS
+        Editor de texto para macOS e iOS
       </p>
       <h1 class="display">
-        A IA escreve em markdown.
-        <span class="paper-voice">Seus documentos saem em A4, com papel timbrado.</span>
+        Da sua IA preferida
+        <span class="paper-voice">ao PDF pronto para assinar.</span>
       </h1>
       <p class="lead">
-        Documentos formais exigem margens, tipografia e timbre — e a IA só entrega texto com
-        <code>#</code> e <code>**</code>. O MarkDocs é a peça que faltava entre os dois: você conversa com o
-        agente, e cada título, parágrafo e lista é composto num PDF preciso, exatamente como você configurou.
+        Cole o que a IA escreveu, e o MarkDocs aplica o papel timbrado e o padrão da sua organização. Contratos,
+        propostas, ofícios, declarações e relatórios, sem brigar com a formatação.
       </p>
       <div class="ctas">
         <a class="btn btn--primary" href={site.downloadUrl}>
@@ -42,7 +41,7 @@ import { site } from '../data/site';
         </a>
       </div>
       <p class="fine">
-        {site.trialDays} dias grátis · Licença perpétua · Traga sua própria chave de IA
+        {site.trialDays} dias grátis · Licença perpétua · Funciona com o texto de qualquer IA
       </p>
     </div>
 
@@ -112,15 +111,6 @@ import { site } from '../data/site';
 
   .lead {
     max-width: 660px;
-  }
-
-  .lead code {
-    font-family: var(--font-mono);
-    font-size: 0.86em;
-    padding: 0.08em 0.38em;
-    border-radius: 5px;
-    background: rgb(22 24 27 / 0.06);
-    color: var(--ink-1);
   }
 
   .ctas {

@@ -1,8 +1,8 @@
 import type { DocStyle } from '../a4/docStyle';
-import { DRAFT_STYLE, INITIAL_TEXT, type DocText, type MarkId, type TemplateId } from './document';
+import { INITIAL_TEXT, templateStyle, type DocText, type MarkId, type TemplateId } from './document';
 
 /** O que ocupa a área de trabalho. Documento, Markdown e PDF são vistas do mesmo arquivo. */
-export type View = 'home' | 'chat' | 'document' | 'markdown' | 'pdf';
+export type View = 'library' | 'document' | 'markdown' | 'pdf';
 
 /** Recolhida, sobreposta (o ponteiro passa no botão) ou fixa (clique). */
 export type SidebarMode = 'closed' | 'peek' | 'pinned';
@@ -12,15 +12,15 @@ export interface DemoState {
   /** PDF ao lado do texto. */
   split: boolean;
   sidebar: SidebarMode;
+  /** A janela de outra IA, de onde o texto é copiado. */
+  ai: null | 'open' | 'copied';
+  /** Documento novo aberto, ainda vazio até colar. */
   hasDoc: boolean;
+  pasted: boolean;
+  /** Teclas mostradas na tela, como num vídeo de demonstração. */
+  keys: string[] | null;
   /** Comandos superiores esmaecidos durante a digitação. */
   quiet: boolean;
-
-  composer: string;
-  userText: string;
-  thinking: boolean;
-  agentText: string;
-  agentDone: boolean;
 
   panel: null | 'format' | 'chat';
   tab: 'page' | 'styles' | 'models';
@@ -46,16 +46,14 @@ export interface DemoState {
 }
 
 export const INITIAL_STATE: DemoState = {
-  view: 'home',
+  view: 'library',
   split: false,
   sidebar: 'pinned',
+  ai: 'open',
   hasDoc: false,
+  pasted: false,
+  keys: null,
   quiet: false,
-  composer: '',
-  userText: '',
-  thinking: false,
-  agentText: '',
-  agentDone: false,
   panel: null,
   tab: 'page',
   styleDetail: false,
@@ -67,8 +65,9 @@ export const INITIAL_STATE: DemoState = {
   selectionBar: false,
   caret: null,
   text: INITIAL_TEXT,
-  style: DRAFT_STYLE,
-  template: null,
+  // O modelo da organização é o padrão: todo documento novo já nasce com ele.
+  style: templateStyle('office'),
+  template: 'office',
   menu: null,
   pdfScroll: false,
   toast: null,
@@ -76,9 +75,8 @@ export const INITIAL_STATE: DemoState = {
 
 /** Estados passageiros, descartados ao pular para um capítulo. */
 export const TRANSIENT: Partial<DemoState> = {
+  keys: null,
   quiet: false,
-  composer: '',
-  thinking: false,
   ask: '',
   askThinking: false,
   selection: null,

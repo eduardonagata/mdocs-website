@@ -8,9 +8,9 @@
 export const site = {
   name: 'MarkDocs',
   shortName: 'MDocs',
-  tagline: 'A máquina tipográfica para documentos escritos com IA.',
+  tagline: 'Da sua IA preferida ao PDF pronto para assinar.',
   description:
-    'MarkDocs é um app para macOS e iOS que transforma o markdown escrito pela IA em PDFs A4 com margens, tipografia e papel timbrado configuráveis. Licença perpétua. Traga sua própria chave de IA.',
+    'Editor de texto para Mac, iPad e iPhone que transforma o que a sua IA escreve em documentos A4 com o papel timbrado e a formatação da sua organização. Contratos, propostas, ofícios, declarações e relatórios, sem brigar com a formatação. Licença perpétua.',
   /** Link de download do instalador (.dmg) — substituir pelo real. */
   downloadUrl: '#preco',
   /** Link da App Store — substituir quando houver. */
@@ -42,7 +42,7 @@ export const pricing: PriceTier[] = [
       'Mac, iPad e iPhone',
       '12 meses de atualizações incluídos',
       'A versão que você tem é sua para sempre',
-      'Sua chave de IA — sem assinatura embutida',
+      'Todos os recursos, com ou sem IA conectada',
       'Suporte por e-mail',
     ],
     cta: { label: 'Comprar licença', href: '#comprar' },
@@ -66,5 +66,5 @@ export const pricing: PriceTier[] = [
 
 export const renewal = {
   price: 'R$ 129',
-  text: 'Depois de 12 meses, renove as atualizações quando quiser — ou simplesmente continue usando a sua versão.',
+  text: 'Depois de 12 meses, renove as atualizações quando quiser ou simplesmente continue usando a sua versão.',
 };

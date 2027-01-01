@@ -1,6 +1,8 @@
 # mdocs-website
 
-Landing page do **MarkDocs**, a máquina tipográfica para macOS e iOS que transforma o markdown escrito pela IA em PDFs A4 com margens, tipografia e papel timbrado.
+Landing page do **MarkDocs**, o editor de texto para macOS e iOS que transforma o que a sua IA escreve em documentos A4 com papel timbrado e formatação padrão.
+
+Antes de escrever textos para a página, leia o **Posicionamento** em [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md#0-posicionamento).
 
 Feito com [Astro](https://astro.build) e React (TypeScript). As partes interativas (o herói “markdown → A4” e a demonstração animada do app) são ilhas React; o restante é HTML estático.
 
@@ -21,7 +23,7 @@ src/
   pages/index.astro          página única, compõe as seções
   layouts/Base.astro         <head>, fontes, revelação ao rolar
   components/                seções estáticas (.astro)
-    Nav, Hero, Problem, Demo, HowItWorks, Features, Byok, Pricing, Faq, FinalCta, Footer
+    Nav, Hero, Problem, Demo, Audience, HowItWorks, Features, Connect, Pricing, Faq, FinalCta, Footer
   react/
     AppIcon.tsx              ícone “Recorte em contra-grão” em SVG
     a4/                      folha A4 em escala física + parâmetros de formatação
@@ -30,6 +32,7 @@ src/
     ui/glass.module.css      material de vidro dos controles
   data/
     contract.ts              o markdown de exemplo (contrato de locação)
+    documents.ts             os cinco documentos da seção “Para quem”
     site.ts                  nome, links, preços (PROVISÓRIOS)
   lib/markdown.ts            parser mínimo: markdown → blocos tipados
   styles/                    tokens e estilos globais

@@ -6,16 +6,39 @@ Os valores citados aqui existem como tokens em [`src/styles/tokens.css`](src/sty
 
 ---
 
+## 0. Posicionamento
+
+**O MarkDocs é software feito para usar com IA. Não é um aplicativo de IA.** O que se vende é o software determinístico, que transforma texto puro em documento formal com papel timbrado e formatação padrão. A IA é uma conexão opcional, ligada com a chave de API do próprio usuário, como um aparelho é ligado na tomada.
+
+| | |
+|---|---|
+| **Categoria** | editor de texto para macOS e iOS |
+| **Promessa** | da sua IA preferida ao PDF pronto para assinar |
+| **Para quem** | profissionais que usam IA com frequência e precisam entregar o resultado como documento formal, bem apresentado e padronizado |
+| **Por que acreditar** | o mesmo texto, com o mesmo modelo, gera sempre o mesmo PDF; nenhuma IA participa da formatação |
+| **Papel da IA** | fornecedora do texto (colado de qualquer uma) e, se o usuário quiser, conectada ao editor |
+
+### Regras para textos e imagens
+
+1. **O texto chega de fora.** A história começa com alguém colando o que a IA escreveu, nunca com uma conversa dentro do app.
+2. **O software é o sujeito do que é difícil.** Quem formata, compõe, pagina e compara é o MarkDocs. A IA só "escreve" ou "propõe".
+3. **Toda menção à IA conectada diz que ela é opcional** e aparece depois do produto estar explicado (capítulo 6 da demonstração, seção 06 da página).
+4. **Separar "colar" de "conectar".** Colar funciona com qualquer IA. Conectar, hoje, só com a Anthropic. Não prometer outros fornecedores antes de existirem.
+5. **Evitar o vocabulário de app de IA:** agente, assistente, prompt, mágico, inteligente, "powered by".
+6. **Nomear os documentos:** contratos, propostas comerciais, ofícios, declarações, relatórios.
+
+---
+
 ## 1. Conceito: Papel & Chumbo
 
-O MarkDocs é uma máquina tipográfica: recebe o markdown que a IA escreve e devolve uma folha A4 composta com precisão. O site traduz essa ideia em duas matérias que dialogam o tempo todo.
+O MarkDocs é uma máquina tipográfica: recebe texto puro e devolve uma folha A4 composta com precisão. O site traduz essa ideia em duas matérias que dialogam o tempo todo.
 
 | | **Papel** | **Chumbo** |
 |---|---|---|
-| Representa | o documento, o resultado, o mundo formal | a máquina, a IA, os controles, a precisão |
+| Representa | o documento, o resultado, o mundo formal | a máquina, os controles, a precisão |
 | Temperatura | quente: bege, marfim | fria: chumbo, grafite, prata, azul aço |
 | Tipografia | Libertinus Serif, a voz do documento | Hanken Grotesk e IBM Plex Mono, a voz da máquina |
-| Onde aparece | fundo do site, folhas A4, cartões | ícone, painel de markdown, botões primários, faixa “Sua chave”, placa da licença |
+| Onde aparece | fundo do site, folhas A4, cartões | ícone, painel de markdown, botões primários, faixa “Sua IA”, placa da licença |
 
 O nome vem do próprio ícone, uma placa escovada “de chumbo a prata”. Chumbo também é o metal dos tipos móveis da tipografia tradicional. A tensão entre o calor do papel e o frio do metal é o que dá identidade ao site, e cada decisão visual deve pertencer claramente a uma das duas matérias.
 
@@ -92,7 +115,7 @@ O gradiente completo está disponível como `--metal-gradient`. Ele é reservado
 
 ### 3.6 Modo escuro
 
-O site é sempre claro, porque é papel. A única superfície escura é a faixa de chumbo da seção “Sua chave”, que redefine localmente as variáveis de tinta (`--ink-*`, `--line`). A decisão é deliberada: a página inteira se comporta como um documento impresso.
+O site é sempre claro, porque é papel. A única superfície escura é a faixa de chumbo da seção “Sua IA”, que redefine localmente as variáveis de tinta (`--ink-*`, `--line`). A decisão é deliberada: a página inteira se comporta como um documento impresso.
 
 ---
 
@@ -121,7 +144,7 @@ Todas são servidas localmente via `@fontsource`, apenas nos subconjuntos latino
 
 ### 4.3 Regras
 
-- **Duas vozes nos títulos.** Exemplo: “A IA pensa em markdown. *Documentos formais, não.*” A segunda frase usa `.paper-voice` (Libertinus itálico, 1.06em para compensar o olho menor da serifa).
+- **Duas vozes nos títulos.** Exemplo: “A IA entrega o texto. *O documento ainda é com você.*” A segunda frase usa `.paper-voice` (Libertinus itálico, 1.06em para compensar o olho menor da serifa).
 - **Caixa alta só em rótulos mono.** Nomes próprios com caixa mista (macOS, iOS, iPadOS) usam `.label--plain`, para nunca virar “MACOS”.
 - **Numeração de seção** no formato `01 · O problema`, sempre em mono, com um traço de 18 px à esquerda.
 - **Números** tabulares em controles e medidas; vírgula decimal (`10,5 pt`), como em pt-BR.
@@ -153,6 +176,7 @@ Todas são servidas localmente via `@fontsource`, apenas nos subconjuntos latino
 |---|---|---|
 | **Marcas de corte** (`.crop` + `.crop-mark--*`) | em volta de folhas A4 | traço de 14 px com afastamento de 10 px, em `--ink-4`; só envolvem “impressos” |
 | **Cotas** | acima da folha do herói (`210 mm`) | linha fina com terminais, rótulo mono sobre fundo de papel |
+| **Plugue e tomada** | seção “Sua IA” | o aparelho à esquerda, a tomada brasileira (NBR 14136) à direita; o interruptor desliga só a coluna da IA |
 | **Placa escovada** | ícone, placa da licença, painel de markdown | grão anisotrópico sutil (≤ 14 % de opacidade no ícone) |
 | **Recorte em contra-grão** | ícone e canto da placa da licença | quadrado com cantos de ~24 %, mesma chapa com o grão girado; sem contorno nem sombra |
 | **Marcas de revisor** | seção “Hoje” | círculo e sublinhado ondulado em `--proof`, notas mono inclinadas de ±2–3° |
@@ -264,7 +288,7 @@ O preço principal é apresentado como uma chapa de metal escovado clara, com o 
 
 ## 12. Como evoluir a demonstração
 
-A animação é **declarativa**. O roteiro inteiro fica em [`src/react/demo/timeline.ts`](src/react/demo/timeline.ts), como uma lista de capítulos com ações: `move`, `click`, `type`, `stream`, `select`, `slide`, `step`, `set` e `wait`. Os alvos do ponteiro são os atributos `data-t` da janela.
+A animação é **declarativa**. O roteiro inteiro fica em [`src/react/demo/timeline.ts`](src/react/demo/timeline.ts), como uma lista de capítulos com ações: `move`, `click`, `type`, `select`, `slide`, `step`, `set` e `wait`. Os alvos do ponteiro são os atributos `data-t` da janela.
 
 | Arquivo em `src/react/demo/` | Responsabilidade |
 |---|---|
@@ -273,7 +297,8 @@ A animação é **declarativa**. O roteiro inteiro fica em [`src/react/demo/time
 | `document.ts` | o contrato de exemplo e os modelos de PDF |
 | `AppDemo.tsx` | o motor: cursor, reprodução, capítulos |
 | `AppWindow.tsx` | a composição da janela, da barra e dos menus |
-| `Sidebar`, `DocumentViews`, `Conversation`, `FormatPanel`, `controls` | as peças da interface |
+| `AiWindow.tsx` | a janela de uma IA genérica, de onde o texto é copiado; não imita nenhum produto |
+| `Sidebar`, `Library`, `DocumentViews`, `Conversation`, `FormatPanel`, `controls` | as peças da interface |
 
 - **Para mudar o que acontece**, edite os capítulos. O motor não precisa mudar.
 - **Para tornar um trecho do contrato editável**, marque-o com `m('nome', …)` em `document.ts`. A fonte, a leitura e o PDF saem do mesmo texto.
@@ -285,4 +310,4 @@ A animação é **declarativa**. O roteiro inteiro fica em [`src/react/demo/time
 - **Links:** `downloadUrl`, `appStoreUrl`, `supportEmail`, domínio `markdocs.app` e as páginas de Privacidade e Termos.
 - **Ícone e nome:** o redesign do app usa um ícone prata e a grafia “Markdocs”; o site mantém o ícone em aço azulado e “MarkDocs”. Convém unificar antes do lançamento.
 - **Timbre de exemplo** “Ferraz Lima — Advocacia imobiliária”: é fictício e usa domínios `.example`.
-- **Afirmações sobre o produto** que convém confirmar: funcionamento offline da composição, licença valendo para Mac, iPad e iPhone, e versões fixadas no `.mdoc` (descritas no documento de arquitetura como direção do produto).
+- **Afirmações sobre o produto** que convém confirmar: funcionamento offline da composição, licença valendo para Mac, iPad e iPhone, versões fixadas no `.mdoc` (descritas no documento de arquitetura como direção do produto), modelo padrão aplicado automaticamente a documentos novos e colagem do texto de qualquer IA sem limpeza prévia.

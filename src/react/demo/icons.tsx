@@ -22,13 +22,6 @@ export const FolderIcon = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-export const DocIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 20 20" width="16" height="16" {...base} {...p}>
-    <path d="M5.5 2.75h6l3.75 3.75v10a.75.75 0 0 1-.75.75H5.5a.75.75 0 0 1-.75-.75V3.5a.75.75 0 0 1 .75-.75Z" />
-    <path d="M11.5 2.75V6.5h3.75M7.5 10h5M7.5 12.5h5M7.5 15h3" />
-  </svg>
-);
-
 export const SlidersIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 20 20" width="18" height="18" {...base} {...p}>
     <path d="M3 5.5h8M14.5 5.5H17M3 10h2.5M9 10h8M3 14.5h7M13.5 14.5H17" />

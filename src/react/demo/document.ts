@@ -74,12 +74,12 @@ export const SIGNATURES: [string, string][] = [
 
 /* ── Modelos de PDF ─────────────────────────────────────────────────── */
 
-/** Formatação inicial da minuta, antes de qualquer ajuste. */
-export const DRAFT_STYLE: DocStyle = {
+/** Base comum aos modelos. */
+const MODEL: DocStyle = {
   ...HERO_STYLE,
   marginTop: 25,
   marginBottom: 24,
-  marginLeft: 28,
+  marginLeft: 20,
   marginRight: 20,
   bodySize: 12,
   leading: 0.76,
@@ -90,8 +90,6 @@ export const DRAFT_STYLE: DocStyle = {
   letterhead: false,
   letterheadInset: 20,
 };
-
-const MODEL: DocStyle = { ...DRAFT_STYLE, marginLeft: 20 };
 
 export type TemplateId = 'office' | 'essential' | 'fine';
 
