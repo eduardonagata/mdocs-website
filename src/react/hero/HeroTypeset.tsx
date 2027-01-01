@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { parseBlocks } from '../../lib/markdown';
 import { FULL_MARKDOWN } from '../../data/contract';
 import A4Page, { ruleFor, syntaxFor } from '../a4/A4Page';
-import { REFINED_STYLE, HEADING_COLORS, CAPS_LABEL, fmt, type Caps, type DocStyle } from '../a4/docStyle';
+import { HERO_STYLE, ALIGN_LABEL, fmt, type Align, type DocStyle } from '../a4/docStyle';
+import { AlignIcon } from '../demo/icons';
 import s from './HeroTypeset.module.css';
 
 const CYCLE_MS = 2600;
+const ALIGNS: Align[] = ['left', 'center', 'right'];
 
 /** Realce de sintaxe mínimo: marcadores em azul aço, negrito realçado. */
 function mdLine(line: string): ReactNode {
@@ -53,7 +55,7 @@ export default function HeroTypeset() {
   const blocks = useMemo(() => parseBlocks(FULL_MARKDOWN), []);
   const [active, setActive] = useState<number>(1);
   const [hovering, setHovering] = useState(false);
-  const [st, setSt] = useState<DocStyle>(REFINED_STYLE);
+  const [st, setSt] = useState<DocStyle>(HERO_STYLE);
   const [touched, setTouched] = useState(false);
   const reduced = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -100,8 +102,6 @@ export default function HeroTypeset() {
     setTouched(true);
     setSt((prev) => ({ ...prev, ...patch }));
   };
-  const setCaps = (caps: Caps) =>
-    update({ h2: { ...st.h2, caps }, h1: { ...st.h1, caps: caps === 'normal' ? 'normal' : 'versais' } });
 
   return (
     <div className={s.root} ref={rootRef}>
@@ -202,39 +202,22 @@ export default function HeroTypeset() {
 
           <div className={s.field}>
             <span className={s.fieldRow}>
-              <span>Caixa dos títulos</span>
+              <span>Alinhamento do título</span>
             </span>
-            <div className={s.segmented} role="radiogroup" aria-label="Caixa dos títulos">
-              {(['normal', 'versais', 'versaletes'] as Caps[]).map((c) => (
+            <div className={s.segmented} role="radiogroup" aria-label="Alinhamento do título">
+              <i className={s.thumb} style={{ transform: `translateX(${ALIGNS.indexOf(st.h1.align) * 100}%)` }} />
+              {ALIGNS.map((a) => (
                 <button
-                  key={c}
+                  key={a}
                   type="button"
                   role="radio"
-                  aria-checked={st.h2.caps === c}
-                  onClick={() => setCaps(c)}
+                  aria-checked={st.h1.align === a}
+                  aria-label={ALIGN_LABEL[a]}
+                  title={ALIGN_LABEL[a]}
+                  onClick={() => update({ h1: { ...st.h1, align: a } })}
                 >
-                  {CAPS_LABEL[c]}
+                  <AlignIcon kind={a} />
                 </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={s.field}>
-            <span className={s.fieldRow}>
-              <span>Cor institucional</span>
-            </span>
-            <div className={s.swatches} role="radiogroup" aria-label="Cor institucional">
-              {HEADING_COLORS.map((c) => (
-                <button
-                  key={c.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={st.headingColor === c.value}
-                  aria-label={c.name}
-                  title={c.name}
-                  onClick={() => update({ headingColor: c.value })}
-                  style={{ ['--sw' as string]: c.value }}
-                />
               ))}
             </div>
           </div>

@@ -28,7 +28,7 @@ O nome vem do próprio ícone, uma placa escovada “de chumbo a prata”. Chumb
 3. **Uma folha A4 é uma folha A4.** Toda página exibida no site respeita a proporção 210 × 297 e escala fisicamente. As margens são calculadas em milímetros e os corpos em pontos (ver §7.3).
 4. **Dois idiomas tipográficos, com uma regra clara.** A sans é a máquina e a serifa é o papel. Nos títulos, a primeira frase (o fato ou o problema) fica em sans, e a segunda (a consequência ou a promessa) fica em serifa itálica.
 5. **Um único acento.** O azul aço (`--steel`) é a única cor de destaque. Vermelho e verde aparecem apenas com função semântica (erro ou diferença).
-6. **Movimento com propósito.** Toda animação demonstra algo do produto: o markdown sendo composto, um controle recompondo a página, a “face” do app girando. Não há animação decorativa.
+6. **Movimento com propósito.** Toda animação demonstra algo do produto: o markdown sendo composto, um controle recompondo a página, a lateral do app deslizando sobre o texto. Não há animação decorativa.
 7. **Silêncio generoso.** Espaços amplos, poucas linhas e pouca cor. O minimalismo aqui é o de um instrumento bem calibrado, sem nada de frio ou vazio.
 8. **Solidez sem alarde.** A sensação de um ativo durável vem de materiais (metal escovado, placa gravada), de números concretos e do acabamento, nunca de adjetivos.
 
@@ -77,8 +77,8 @@ O gradiente completo está disponível como `--metal-gradient`. Ele é reservado
 
 | Token | Hex | Uso |
 |---|---|---|
-| `--steel` | `#3F5F8C` | **acento único**: preenchimento de sliders, links, rótulos de destaque, cor institucional padrão dos documentos (cor dos sliders do PDF do ícone) |
-| `--steel-strong` | `#2F4B75` | estados pressionados; cor “Azul aço” nos documentos de exemplo |
+| `--steel` | `#3F5F8C` | **acento único**: links, rótulos de destaque, realce do bloco ativo (cor dos sliders do PDF do ícone) |
+| `--steel-strong` | `#2F4B75` | estados pressionados; cor do timbre nos documentos de exemplo |
 | `--steel-soft` | `rgb(63 95 140 / .10)` | fundos de foco e realce |
 | `--steel-on-dark` | `#9FB8DC` | acento sobre superfícies de chumbo |
 
@@ -156,7 +156,7 @@ Todas são servidas localmente via `@fontsource`, apenas nos subconjuntos latino
 | **Placa escovada** | ícone, placa da licença, painel de markdown | grão anisotrópico sutil (≤ 14 % de opacidade no ícone) |
 | **Recorte em contra-grão** | ícone e canto da placa da licença | quadrado com cantos de ~24 %, mesma chapa com o grão girado; sem contorno nem sombra |
 | **Marcas de revisor** | seção “Hoje” | círculo e sublinhado ondulado em `--proof`, notas mono inclinadas de ±2–3° |
-| **Leitura de regra** | sob a folha do herói | `## título → Título 2 · 11,5 pt · versais · azul aço` |
+| **Leitura de regra** | sob a folha do herói | `## título → Título 2 · Libertinus Serif 12 pt · negrito · à esquerda` |
 
 ---
 
@@ -168,22 +168,28 @@ Todas são servidas localmente via `@fontsource`, apenas nos subconjuntos latino
 - **Fantasma (`.btn--ghost`):** contorno de 1 px em `--line-strong`, sem fundo.
 - **Tamanhos:** 48 px (padrão) e 36 px (`.btn--small`, usado na navegação).
 
-### 7.2 Controles de inspetor (herói e demonstração)
+### 7.2 Controles em liquid glass (herói e demonstração)
 
-Reproduzem a linguagem do inspetor do app, já corrigida:
+Os controles do app usam um material de vidro definido uma única vez em [`src/react/ui/glass.module.css`](src/react/ui/glass.module.css) e reaproveitado com `composes`. **O vidro fica só nos controles. Texto e papel são sempre opacos.**
 
-- **Slider:** trilho de 4 px, preenchimento em `--steel`, botão branco de 16–18 px com sombra curta e linha de pontos de escala abaixo (como no app).
-- **Segmentado:** fundo `rgb(0 0 0 / .06)`; o segmento ativo é branco com `--shadow-control`.
-- **Interruptor** no estilo macOS, ligado em `--steel`.
-- **Amostras de cor:** círculos de 18–22 px; a ativa ganha um anel de 2 px de papel mais um anel da própria cor.
-- **Valores** sempre em mono e com unidade (`32 mm`, `11 pt`, `0,8 em`).
+| Classe | O que é | Onde aparece |
+|---|---|---|
+| `.glass` | material translúcido com desfoque, saturação e borda especular | menus, faixa de seleção, campo de mensagem, controle de páginas do PDF, mini-inspetor do herói |
+| `.well` | trilho rebaixado onde as peças correm | seletores, interruptores, sliders, busca |
+| `.piece` | peça móvel em repouso, quase opaca | botão do slider, do interruptor e do seletor |
+
+- **Slider:** trilho de 5 px, preenchimento grafite (`--metal-700`) e peça em cápsula de 26 × 17 px. Ao arrastar, a peça cresce e vira vidro claro, deixando ver o trilho.
+- **Seletor:** cápsula de 30 px. A peça desliza com leve elasticidade e incha no trajeto, como uma lente.
+- **Interruptor:** 42 × 20 px, com peça em cápsula; ligado em grafite.
+- **Botões de ícone:** soltos, sem contêiner. A bolha de vidro só aparece quando o botão está ativo ou sob o ponteiro.
+- **Valores** sempre com unidade (`38 mm`, `22 pt`).
 
 ### 7.3 Folha A4 (`src/react/a4/A4Page.tsx`)
 
 - Usa `container-type: inline-size`; **1 mm = `100cqw / 210`** e **1 pt = 0,3528 mm**.
 - As margens, os corpos e o timbre são definidos em unidades físicas, então a mesma folha pode ter 250 px ou 900 px de largura sem distorção.
-- Faz uma paginação simplificada: blocos que não cabem inteiros na área útil são ocultados (no app, o Typst os levaria para a página seguinte).
-- Os parâmetros (`DocStyle`) espelham os eixos do gerador “Documento de negócio”: margens, corpo, entrelinha, espaço entre parágrafos, justificação, tamanho, caixa e alinhamento de cada título, timbre e cor institucional.
+- Pagina por blocos: o que não cabe inteiro na área útil segue para a página seguinte (`onFit` informa quantos couberam), e um título nunca fica sozinho no pé da página. No app, o Typst também quebra parágrafos entre páginas.
+- Os parâmetros (`DocStyle`) cobrem margens, corpo, entrelinha, espaço entre parágrafos, justificação, tamanho, caixa e alinhamento de cada título, timbre e filete. O herói e a demonstração só usam os que o inspetor do app oferece: **margens, tamanho, alinhamento, papel timbrado e modelos**.
 - Mapeamento de entrelinha: `line-height = 0,68 + leading` e espaço entre parágrafos `= spacing − leading` (aproximação das regras do Typst).
 
 ### 7.4 Painel de markdown
@@ -192,10 +198,17 @@ Chapa de chumbo (`#2A303A → #1B1F26`) com fibras a 115° quase invisíveis. Os
 
 ### 7.5 Janela do app (demonstração)
 
-- É desenhada em 1200 × 760 px e escalada com `transform`. Em telas estreitas (< 640 px) entra o **modo compacto** (880 px, sem barra lateral), que fica mais legível.
-- Barra lateral e inspetor são **painéis de vidro flutuantes simétricos**, com 8 px de afastamento e raio de 20 px. O inspetor ocupa a altura toda num único painel contínuo, e os botões da barra de ferramentas flutuam sobre ele. Isso **elimina a faixa estranha** entre a barra superior e o inspetor que existe no app atual.
-- A fonte da janela é a do sistema (SF Pro no Mac), com Hanken Grotesk como alternativa, para parecer um app nativo.
-- A troca de superfície (Conversa → Documento → PDF) usa uma **rotação de face** (`rotateY ±34°` em torno de um eixo 460 px atrás da tela), inspirada no princípio de engenharia do app: “mudar de tela é girar o objeto para ver outra face”.
+Segue o redesign para macOS (“Guia de interface e implementação em SwiftUI”): uma superfície de escrita sem bordas, no espírito do iA Writer, com as ferramentas à mão mas fora do caminho.
+
+- É desenhada em 1280 × 800 px e escalada com `transform`. Em telas estreitas (< 640 px) entra a **janela compacta** (760 px), que nunca fixa a lateral.
+- **Editor:** texto em IBM Plex Mono 17/27 px até 86 caracteres, com `#` e `**` suavizados em `#959AA2`. Ocupa a janela inteira e passa por baixo da barra superior.
+- **Barra lateral** de 270 px em três estados: *recolhida*, *sobreposta* (o ponteiro passa no botão; nenhuma linha do texto se move) e *fixa* (o texto cede espaço). O botão nunca muda de lugar. Entrada em 135 ms, saída em 125 ms e recuo do texto em 170 ms.
+- **Digitação:** os comandos superiores e o ponteiro somem, e voltam quando a pessoa procura por eles.
+- **Inspetor** de 300 px, com uma ferramenta por vez: *Formatação* (Página, Estilos, Modelos) ou *Conversa*. Começa abaixo da barra superior, num painel único e contínuo.
+- **Três vistas** do mesmo arquivo (Documento, Markdown, PDF), com o PDF ao lado do texto quando se quer acompanhar.
+- **Cores:** fundo `#FFFFFF`, lateral `#F5F6F7`, prova do PDF `#ECEEF1`, controles ativos em grafite. O azul aparece só na seleção de texto.
+- A fonte da interface é a do sistema (SF Pro no Mac), com Hanken Grotesk como alternativa. Leitura e PDF usam Libertinus Serif.
+- As miniaturas dos modelos são folhas A4 reais, renderizadas com 62 px de largura.
 
 ### 7.6 Placa da licença
 
@@ -218,7 +231,7 @@ O preço principal é apresentado como uma chapa de metal escovado clara, com o 
 | Token | Valor | Uso |
 |---|---|---|
 | `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | entradas, revelações |
-| `--ease-in-out` | `cubic-bezier(.65, 0, .35, 1)` | trocas de face, painéis |
+| `--ease-in-out` | `cubic-bezier(.65, 0, .35, 1)` | rolagem do PDF, percursos |
 | `--dur-fast` | 160 ms | hover, pressão |
 | `--dur-base` | 320 ms | estados |
 | `--dur-slow` | 700 ms | trocas de superfície |
@@ -251,17 +264,25 @@ O preço principal é apresentado como uma chapa de metal escovado clara, com o 
 
 ## 12. Como evoluir a demonstração
 
-A animação é **declarativa**. O roteiro inteiro fica em [`src/react/demo/timeline.ts`](src/react/demo/timeline.ts), como uma lista de capítulos com ações (`move`, `click`, `type`, `stream`, `slide`, `choose`, `toggle`, `color`, `scroll`, `set`, `wait`).
+A animação é **declarativa**. O roteiro inteiro fica em [`src/react/demo/timeline.ts`](src/react/demo/timeline.ts), como uma lista de capítulos com ações: `move`, `click`, `type`, `stream`, `select`, `slide`, `step`, `set` e `wait`. Os alvos do ponteiro são os atributos `data-t` da janela.
 
-- **Para mudar o que acontece**, edite os capítulos. O motor (`AppDemo.tsx`) não precisa mudar.
-- **Para adicionar controles**, inclua-os em `src/react/demo/model.ts` (`SLIDERS` e `SELECTS`) e no JSX do inspetor.
+| Arquivo em `src/react/demo/` | Responsabilidade |
+|---|---|
+| `timeline.ts` | o que acontece, em que ordem, e as legendas dos capítulos |
+| `model.ts` | o estado da janela e as medidas editáveis |
+| `document.ts` | o contrato de exemplo e os modelos de PDF |
+| `AppDemo.tsx` | o motor: cursor, reprodução, capítulos |
+| `AppWindow.tsx` | a composição da janela, da barra e dos menus |
+| `Sidebar`, `DocumentViews`, `Conversation`, `FormatPanel`, `controls` | as peças da interface |
+
+- **Para mudar o que acontece**, edite os capítulos. O motor não precisa mudar.
+- **Para tornar um trecho do contrato editável**, marque-o com `m('nome', …)` em `document.ts`. A fonte, a leitura e o PDF saem do mesmo texto.
 - **Para trocar a demo por um vídeo** gravado do app real, substitua `<AppDemo client:visible />` em `src/components/Demo.astro` por um `<video autoplay muted loop playsinline>`. Mantenha os capítulos como legendas, se fizer sentido.
-
----
 
 ## 13. Itens provisórios (revisar antes de publicar)
 
 - **Preços e políticas** em `src/data/site.ts`: R$ 349 (individual), R$ 299 por licença a partir de 5, renovação de R$ 129 e teste de 14 dias.
 - **Links:** `downloadUrl`, `appStoreUrl`, `supportEmail`, domínio `markdocs.app` e as páginas de Privacidade e Termos.
+- **Ícone e nome:** o redesign do app usa um ícone prata e a grafia “Markdocs”; o site mantém o ícone em aço azulado e “MarkDocs”. Convém unificar antes do lançamento.
 - **Timbre de exemplo** “Ferraz Lima — Advocacia imobiliária”: é fictício e usa domínios `.example`.
 - **Afirmações sobre o produto** que convém confirmar: funcionamento offline da composição, licença valendo para Mac, iPad e iPhone, e versões fixadas no `.mdoc` (descritas no documento de arquitetura como direção do produto).

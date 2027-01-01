@@ -3,9 +3,6 @@
  * agente em markdown (o mesmo exemplo das capturas do app).
  */
 
-export const CONTRACT_TITLE = 'Contrato de Locação';
-export const CONTRACT_DOC_NAME = 'Contrato de Locação - Pedro de Pacas e João da Silva';
-
 /** Versão curta — cabe em uma página no herói do site. */
 export const HERO_MARKDOWN = `# Contrato de Locação
 
@@ -29,7 +26,7 @@ O aluguel mensal será de **R$ 1.560,00 (mil, quinhentos e sessenta reais)**, de
 - Manter o imóvel em perfeito estado de conservação
 - Não realizar reformas estruturais sem consentimento prévio do locador`;
 
-/** Versão completa — usada na demonstração do app. */
+/** Versão completa — usada no herói e na seção "O problema". */
 export const FULL_MARKDOWN = `# Contrato de Locação
 
 ## Partes Contratantes
@@ -73,10 +70,3 @@ O locatário depositará, na data da assinatura deste contrato, o valor equivale
 ## Encerramento do Contrato
 
 Ao término do contrato, o locatário deverá desocupar o imóvel em perfeito estado de limpeza e conservação, devolvendo as chaves ao locador.`;
-
-/** Continuação que aparece na página 2 da demonstração. */
-export const PAGE_TWO_MARKDOWN = `## Disposições Gerais
-
-Qualquer alteração deste contrato deverá ser feita por escrito e assinada pelas partes. O não cumprimento das obrigações poderá resultar em rescisão antecipada do contrato e cobrança judicial das obrigações inadimplidas.
-
-## Assinaturas`;

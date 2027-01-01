@@ -5,7 +5,7 @@
  */
 
 export type Caps = 'normal' | 'versais' | 'versaletes';
-export type Align = 'left' | 'center' | 'right';
+export type Align = 'left' | 'center' | 'right' | 'justify';
 
 export interface HeadingStyle {
   size: number; // pt
@@ -27,25 +27,15 @@ export interface DocStyle {
   h1: HeadingStyle;
   h2: HeadingStyle;
   letterhead: boolean;
+  /** Cor do timbre; por padrão acompanha a cor dos títulos. */
+  letterheadColor?: string;
+  /** Recuo lateral do timbre em mm (padrão 18). */
+  letterheadInset?: number;
+  /** Filete duplo no topo, usado pelo modelo "Linha fina". */
+  rule?: boolean;
 }
 
-export const BASE_STYLE: DocStyle = {
-  marginTop: 25,
-  marginBottom: 25,
-  marginLeft: 25,
-  marginRight: 25,
-  bodySize: 10,
-  leading: 0.65,
-  spacing: 0.95,
-  justify: true,
-  textColor: '#16181b',
-  headingColor: '#16181b',
-  h1: { size: 19.5, align: 'left', caps: 'normal' },
-  h2: { size: 15, align: 'left', caps: 'normal' },
-  letterhead: false,
-};
-
-/** Estilo "acabado" usado no herói do site. */
+/** Estilo "acabado" usado na seção "O problema". */
 export const REFINED_STYLE: DocStyle = {
   marginTop: 34,
   marginBottom: 24,
@@ -62,12 +52,18 @@ export const REFINED_STYLE: DocStyle = {
   letterhead: true,
 };
 
-export const HEADING_COLORS = [
-  { name: 'Tinta', value: '#16181b' },
-  { name: 'Azul aço', value: '#2f4b75' },
-  { name: 'Bordô', value: '#7a2e2e' },
-  { name: 'Verde-musgo', value: '#2e5446' },
-] as const;
+/**
+ * Estilo do herói: só usa propriedades que o inspetor do app oferece
+ * (margens, tamanho, alinhamento e papel timbrado).
+ */
+export const HERO_STYLE: DocStyle = {
+  ...REFINED_STYLE,
+  leading: 0.68,
+  headingColor: '#16181b',
+  letterheadColor: '#2f4b75',
+  h1: { size: 18, align: 'center', caps: 'normal' },
+  h2: { size: 12, align: 'left', caps: 'normal' },
+};
 
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 export const fmt = (n: number) => nf.format(n);
@@ -82,4 +78,5 @@ export const ALIGN_LABEL: Record<Align, string> = {
   left: 'À esquerda',
   center: 'Centralizado',
   right: 'À direita',
+  justify: 'Justificado',
 };

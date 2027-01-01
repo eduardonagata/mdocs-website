@@ -154,15 +154,15 @@
 .letterhead {
   position: absolute;
   top: calc(10 * var(--mm));
-  left: calc(18 * var(--mm));
-  right: calc(18 * var(--mm));
+  left: calc(var(--lh-inset) * var(--mm));
+  right: calc(var(--lh-inset) * var(--mm));
   height: calc(13 * var(--mm));
   display: flex;
   align-items: center;
   gap: calc(3 * var(--mm));
   padding-bottom: calc(2.4 * var(--mm));
-  border-bottom: max(1px, calc(0.25 * var(--mm))) solid var(--heading-color);
-  color: var(--heading-color);
+  border-bottom: max(1px, calc(0.25 * var(--mm))) solid var(--lh-color);
+  color: var(--lh-color);
   animation: inkIn 500ms var(--ease-out) both;
 }
 
@@ -174,7 +174,7 @@
   grid-template-columns: 1fr 1fr;
   place-items: center;
   padding: 0 calc(1.4 * var(--mm));
-  background: var(--heading-color);
+  background: var(--lh-color);
   color: #fff;
   font-size: calc(13 * var(--pt));
   font-weight: 600;
@@ -215,17 +215,26 @@
 
 .lhFooter {
   position: absolute;
-  left: calc(18 * var(--mm));
-  right: calc(18 * var(--mm));
+  left: calc(var(--lh-inset) * var(--mm));
+  right: calc(var(--lh-inset) * var(--mm));
   bottom: calc(8 * var(--mm));
   padding-top: calc(1.8 * var(--mm));
   border-top: max(0.5px, calc(0.15 * var(--mm))) solid currentColor;
-  color: var(--heading-color);
+  color: var(--lh-color);
   font-size: calc(6.8 * var(--pt));
   letter-spacing: 0.04em;
   text-align: center;
   opacity: 0.85;
   animation: inkIn 500ms var(--ease-out) both;
+}
+
+.topRule {
+  position: absolute;
+  top: calc(14 * var(--mm));
+  left: calc(var(--lh-inset) * var(--mm));
+  right: calc(var(--lh-inset) * var(--mm));
+  height: max(3px, calc(1.1 * var(--mm)));
+  border-block: max(0.5px, calc(0.25 * var(--mm))) solid var(--text-color);
 }
 
 @keyframes inkIn {

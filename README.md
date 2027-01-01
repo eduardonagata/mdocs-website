@@ -26,7 +26,8 @@ src/
     AppIcon.tsx              ícone “Recorte em contra-grão” em SVG
     a4/                      folha A4 em escala física + parâmetros de formatação
     hero/                    herói interativo: markdown → folha A4 + mini-inspetor
-    demo/                    demonstração animada do app (motor + roteiro)
+    demo/                    demonstração animada do app (roteiro, motor e janela)
+    ui/glass.module.css      material de vidro dos controles
   data/
     contract.ts              o markdown de exemplo (contrato de locação)
     site.ts                  nome, links, preços (PROVISÓRIOS)
@@ -40,7 +41,8 @@ DESIGN_SYSTEM.md             cores, fontes, princípios e componentes
 | Quero mudar… | Arquivo |
 |---|---|
 | preços, link de download, e-mail | `src/data/site.ts` |
-| o documento de exemplo | `src/data/contract.ts` |
+| o documento de exemplo do herói | `src/data/contract.ts` |
+| o contrato e os modelos da demonstração | `src/react/demo/document.ts` |
 | o roteiro da demonstração animada | `src/react/demo/timeline.ts` |
 | cores, espaçamentos, tipografia | `src/styles/tokens.css` |
 

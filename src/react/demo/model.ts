@@ -1,192 +1,127 @@
-import { BASE_STYLE, type Align, type Caps, type DocStyle } from '../a4/docStyle';
+import type { DocStyle } from '../a4/docStyle';
+import { DRAFT_STYLE, INITIAL_TEXT, type DocText, type MarkId, type TemplateId } from './document';
 
-/** As "faces" do app: girar o objeto para ver outra superfície. */
-export type Face = 'chat' | 'doc' | 'pdf';
+/** O que ocupa a área de trabalho. Documento, Markdown e PDF são vistas do mesmo arquivo. */
+export type View = 'home' | 'chat' | 'document' | 'markdown' | 'pdf';
 
-export interface MenuState {
-  control: SelectId;
-  hover: string | null;
-}
+/** Recolhida, sobreposta (o ponteiro passa no botão) ou fixa (clique). */
+export type SidebarMode = 'closed' | 'peek' | 'pinned';
 
 export interface DemoState {
-  face: Face;
-  sidebar: 'chat' | 'doc';
+  view: View;
+  /** PDF ao lado do texto. */
+  split: boolean;
+  sidebar: SidebarMode;
   hasDoc: boolean;
+  /** Comandos superiores esmaecidos durante a digitação. */
+  quiet: boolean;
+
   composer: string;
   userText: string;
   thinking: boolean;
   agentText: string;
   agentDone: boolean;
-  docSelect: boolean;
-  inspector: boolean;
-  focus: string | null;
-  menu: MenuState | null;
-  exportMenu: boolean;
-  exportHover: boolean;
-  toast: boolean;
+
+  panel: null | 'format' | 'chat';
+  tab: 'page' | 'styles' | 'models';
+  /** Detalhe do estilo "Título 1" aberto. */
+  styleDetail: boolean;
+
+  ask: string;
+  askSent: string;
+  askThinking: boolean;
+  proposal: null | 'review' | 'applied';
+
+  selection: MarkId | null;
+  selectionBar: boolean;
+  caret: MarkId | null;
+
+  text: DocText;
   style: DocStyle;
+  template: TemplateId | null;
+
+  menu: null | 'more' | 'share';
+  pdfScroll: boolean;
+  toast: string | null;
 }
 
 export const INITIAL_STATE: DemoState = {
-  face: 'chat',
-  sidebar: 'chat',
+  view: 'home',
+  split: false,
+  sidebar: 'pinned',
   hasDoc: false,
+  quiet: false,
   composer: '',
   userText: '',
   thinking: false,
   agentText: '',
   agentDone: false,
-  docSelect: false,
-  inspector: false,
-  focus: null,
+  panel: null,
+  tab: 'page',
+  styleDetail: false,
+  ask: '',
+  askSent: '',
+  askThinking: false,
+  proposal: null,
+  selection: null,
+  selectionBar: false,
+  caret: null,
+  text: INITIAL_TEXT,
+  style: DRAFT_STYLE,
+  template: null,
   menu: null,
-  exportMenu: false,
-  exportHover: false,
-  toast: false,
-  style: BASE_STYLE,
+  pdfScroll: false,
+  toast: null,
 };
 
-/* ── Controles do inspetor ──────────────────────────────────────── */
+/** Estados passageiros, descartados ao pular para um capítulo. */
+export const TRANSIENT: Partial<DemoState> = {
+  quiet: false,
+  composer: '',
+  thinking: false,
+  ask: '',
+  askThinking: false,
+  selection: null,
+  selectionBar: false,
+  caret: null,
+  menu: null,
+  pdfScroll: false,
+  toast: null,
+};
 
-export type SliderId =
-  | 'marginTop'
-  | 'marginBottom'
-  | 'marginLeft'
-  | 'marginRight'
-  | 'bodySize'
-  | 'leading'
-  | 'spacing'
-  | 'h1Size'
-  | 'h2Size';
+/* ── Medidas editáveis no inspetor ──────────────────────────────────── */
 
-export interface SliderDef {
-  id: SliderId;
+export type MeasureId = 'marginTop' | 'marginBottom' | 'marginLeft' | 'marginRight' | 'h1Size';
+
+export interface Measure {
   label: string;
+  unit: 'mm' | 'pt';
   min: number;
   max: number;
-  step: number;
-  unit: 'mm' | 'pt' | 'em';
   get: (s: DocStyle) => number;
   set: (s: DocStyle, v: number) => DocStyle;
 }
 
-const simple = (
-  id: SliderId & keyof DocStyle,
-  label: string,
-  min: number,
-  max: number,
-  step: number,
-  unit: SliderDef['unit'],
-): SliderDef => ({
-  id,
+const margin = (id: 'marginTop' | 'marginBottom' | 'marginLeft' | 'marginRight', label: string): Measure => ({
   label,
-  min,
-  max,
-  step,
-  unit,
-  get: (s) => s[id] as number,
+  unit: 'mm',
+  min: 10,
+  max: 70,
+  get: (s) => s[id],
   set: (s, v) => ({ ...s, [id]: v }),
 });
 
-export const SLIDERS: Record<SliderId, SliderDef> = {
-  marginTop: simple('marginTop', 'Margem superior', 10, 60, 1, 'mm'),
-  marginBottom: simple('marginBottom', 'Margem inferior', 10, 60, 1, 'mm'),
-  marginLeft: simple('marginLeft', 'Margem esquerda', 10, 60, 1, 'mm'),
-  marginRight: simple('marginRight', 'Margem direita', 10, 60, 1, 'mm'),
-  bodySize: simple('bodySize', 'Corpo', 8, 14, 0.5, 'pt'),
-  leading: simple('leading', 'Entrelinha', 0.3, 1.2, 0.05, 'em'),
-  spacing: simple('spacing', 'Espaço entre parágrafos', 0.4, 2, 0.05, 'em'),
+export const MEASURES: Record<MeasureId, Measure> = {
+  marginTop: margin('marginTop', 'Superior'),
+  marginBottom: margin('marginBottom', 'Inferior'),
+  marginLeft: margin('marginLeft', 'Esquerda'),
+  marginRight: margin('marginRight', 'Direita'),
   h1Size: {
-    id: 'h1Size',
     label: 'Tamanho',
-    min: 10,
-    max: 32,
-    step: 0.5,
     unit: 'pt',
+    min: 10,
+    max: 36,
     get: (s) => s.h1.size,
     set: (s, v) => ({ ...s, h1: { ...s.h1, size: v } }),
   },
-  h2Size: {
-    id: 'h2Size',
-    label: 'Tamanho',
-    min: 8,
-    max: 28,
-    step: 0.5,
-    unit: 'pt',
-    get: (s) => s.h2.size,
-    set: (s, v) => ({ ...s, h2: { ...s.h2, size: v } }),
-  },
 };
-
-export type SelectId = 'pageSize' | 'bodyFont' | 'h1Font' | 'h1Align' | 'h1Caps' | 'h2Font' | 'h2Align' | 'h2Caps';
-
-export interface SelectDef {
-  id: SelectId;
-  label: string;
-  options: { value: string; label: string }[];
-  get: (s: DocStyle) => string;
-  set?: (s: DocStyle, v: string) => DocStyle;
-}
-
-const ALIGN_OPTS = [
-  { value: 'left', label: 'À esquerda' },
-  { value: 'center', label: 'Centralizado' },
-  { value: 'right', label: 'À direita' },
-];
-const CAPS_OPTS = [
-  { value: 'normal', label: 'Normal' },
-  { value: 'versais', label: 'Versais' },
-  { value: 'versaletes', label: 'Versaletes' },
-];
-
-export const SELECTS: Record<SelectId, SelectDef> = {
-  pageSize: { id: 'pageSize', label: 'Tamanho', options: [{ value: 'A4', label: 'A4' }], get: () => 'A4' },
-  bodyFont: {
-    id: 'bodyFont',
-    label: 'Fonte',
-    options: [{ value: 'Libertinus Serif', label: 'Libertinus Serif' }],
-    get: () => 'Libertinus Serif',
-  },
-  h1Font: {
-    id: 'h1Font',
-    label: 'Fonte',
-    options: [{ value: 'inherit', label: '— herdar do corpo —' }],
-    get: () => 'inherit',
-  },
-  h2Font: {
-    id: 'h2Font',
-    label: 'Fonte',
-    options: [{ value: 'inherit', label: '— herdar do corpo —' }],
-    get: () => 'inherit',
-  },
-  h1Align: {
-    id: 'h1Align',
-    label: 'Alinhamento',
-    options: ALIGN_OPTS,
-    get: (s) => s.h1.align,
-    set: (s, v) => ({ ...s, h1: { ...s.h1, align: v as Align } }),
-  },
-  h1Caps: {
-    id: 'h1Caps',
-    label: 'Caixa',
-    options: CAPS_OPTS,
-    get: (s) => s.h1.caps,
-    set: (s, v) => ({ ...s, h1: { ...s.h1, caps: v as Caps } }),
-  },
-  h2Align: {
-    id: 'h2Align',
-    label: 'Alinhamento',
-    options: ALIGN_OPTS,
-    get: (s) => s.h2.align,
-    set: (s, v) => ({ ...s, h2: { ...s.h2, align: v as Align } }),
-  },
-  h2Caps: {
-    id: 'h2Caps',
-    label: 'Caixa',
-    options: CAPS_OPTS,
-    get: (s) => s.h2.caps,
-    set: (s, v) => ({ ...s, h2: { ...s.h2, caps: v as Caps } }),
-  },
-};
-
-export type ToggleId = 'letterhead' | 'justify';
