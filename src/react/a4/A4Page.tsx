@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import type { Block, Inline } from '../../lib/markdown';
-import { CAPS_LABEL, ALIGN_LABEL, HEADING_COLORS, fmt, type DocStyle } from './docStyle';
+import { CAPS_LABEL, ALIGN_LABEL, fmt, type DocStyle, type HeadingStyle } from './docStyle';
 import s from './A4Page.module.css';
 
 export interface A4PageProps {
@@ -16,6 +16,8 @@ export interface A4PageProps {
   showRule?: boolean;
   onBlockEnter?: (index: number) => void;
   signatures?: [string, string][];
+  /** Informa quantos blocos couberam, para compor a página seguinte. */
+  onFit?: (count: number) => void;
   className?: string;
   ariaHidden?: boolean;
 }
@@ -30,17 +32,21 @@ function Inlines({ inlines }: { inlines: Inline[] }) {
   );
 }
 
-const COLOR_NAME: Record<string, string> = Object.fromEntries(HEADING_COLORS.map((c) => [c.value, c.name.toLowerCase()]));
+const headingRule = (h: HeadingStyle) =>
+  [
+    `${fmt(h.size)} pt`,
+    h.caps === 'normal' ? 'negrito' : CAPS_LABEL[h.caps].toLowerCase(),
+    ALIGN_LABEL[h.align].toLowerCase(),
+  ].join(' · ');
 
 /** Descrição legível da regra tipográfica aplicada a um bloco. */
 export function ruleFor(block: Block, st: DocStyle): string {
-  const color = COLOR_NAME[st.headingColor] ?? 'cor própria';
   switch (block.kind) {
     case 'h1':
-      return `Título 1 · ${fmt(st.h1.size)} pt · ${CAPS_LABEL[st.h1.caps].toLowerCase()} · ${ALIGN_LABEL[st.h1.align].toLowerCase()} · ${color}`;
+      return `Título 1 · Libertinus Serif ${headingRule(st.h1)}`;
     case 'h2':
     case 'h3':
-      return `Título 2 · ${fmt(st.h2.size)} pt · ${CAPS_LABEL[st.h2.caps].toLowerCase()} · ${color}`;
+      return `Título 2 · Libertinus Serif ${headingRule(st.h2)}`;
     case 'ul':
       return `Lista · ${fmt(st.bodySize)} pt · marcador • · recuo 5 mm`;
     default: {
@@ -93,23 +99,24 @@ function Letterhead() {
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 /**
- * Paginação simplificada: blocos que não cabem inteiros na área útil são
- * ocultados (no app, o Typst os levaria para a página seguinte). Como tudo na
- * folha escala com a largura, o resultado só depende dos parâmetros.
+ * Paginação por blocos: o que não cabe inteiro na área útil é ocultado e
+ * `onFit` diz quantos blocos ficaram, para a página seguinte continuar dali.
+ * Um título nunca fica sozinho no pé da página. Como tudo na folha escala com
+ * a largura, o resultado só depende dos parâmetros.
  */
-function useFitBlocks(bodyRef: RefObject<HTMLDivElement | null>) {
+function useFitBlocks(bodyRef: RefObject<HTMLDivElement | null>, onFit?: (count: number) => void) {
   const fit = () => {
     const body = bodyRef.current;
     if (!body) return;
     const limit = body.clientHeight + 0.5;
-    let overflowed = false;
-    for (const child of Array.from(body.children) as HTMLElement[]) {
-      child.style.visibility = '';
-      if (overflowed || child.offsetTop + child.offsetHeight > limit) {
-        overflowed = true;
-        child.style.visibility = 'hidden';
-      }
-    }
+    const children = Array.from(body.children) as HTMLElement[];
+    let count = children.findIndex((c) => c.offsetTop + c.offsetHeight > limit);
+    if (count === -1) count = children.length;
+    else while (count > 1 && /^H\d$/.test(children[count - 1]!.tagName)) count--;
+    children.forEach((c, i) => {
+      c.style.visibility = i < count ? '' : 'hidden';
+    });
+    onFit?.(count);
   };
   useIsoLayoutEffect(fit);
   useEffect(() => {
@@ -131,11 +138,12 @@ export default function A4Page({
   showRule = false,
   onBlockEnter,
   signatures,
+  onFit,
   className,
   ariaHidden,
 }: A4PageProps) {
   const bodyRef = useRef<HTMLDivElement>(null);
-  useFitBlocks(bodyRef);
+  useFitBlocks(bodyRef, onFit);
   const vars = {
     '--m-top': st.marginTop,
     '--m-bottom': st.marginBottom,
@@ -146,6 +154,8 @@ export default function A4Page({
     '--par-gap': Math.max(0.05, st.spacing - st.leading).toFixed(3),
     '--text-color': st.textColor,
     '--heading-color': st.headingColor,
+    '--lh-color': st.letterheadColor ?? st.headingColor,
+    '--lh-inset': st.letterheadInset ?? 18,
     '--h1-size': st.h1.size,
     '--h2-size': st.h2.size,
     '--h1-align': st.h1.align,
@@ -209,6 +219,7 @@ export default function A4Page({
     <div className={`${s.frame} ${className ?? ''}`} aria-hidden={ariaHidden || undefined}>
       <article className={s.page} style={vars} lang="pt-BR">
         {st.letterhead && <Letterhead />}
+        {st.rule && !st.letterhead && <div className={s.topRule} aria-hidden="true" />}
         {runningHeader && !st.letterhead && <div className={s.running}>{runningHeader}</div>}
         <div className={s.body} ref={bodyRef}>
           {blocks.map(render)}
