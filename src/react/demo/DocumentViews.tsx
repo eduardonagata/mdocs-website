@@ -45,6 +45,11 @@ function Marked({ text, st }: { text: string; st: MarkState }): ReactNode {
 export function MarkdownEditor({ blocks, st }: { blocks: Block[]; st: MarkState }) {
   return (
     <div className={s.source}>
+      {!blocks.length && (
+        <p className={s.blank}>
+          <i className={s.caret} /> Escreva ou cole um texto
+        </p>
+      )}
       {blocks.map((b, i) => {
         const line = b.source.join('\n');
         const head = /^(#{1,3}\s)([\s\S]*)$/.exec(line);

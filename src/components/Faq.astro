@@ -3,24 +3,28 @@ import { site } from '../data/site';
 
 const faq = [
   {
-    q: 'Preciso saber markdown?',
-    a: 'Não. Quem escreve markdown é o agente. Você conversa em linguagem natural, edita o documento como texto formatado e ajusta a aparência por controles visuais.',
+    q: 'O MarkDocs é um aplicativo de IA?',
+    a: 'Não. É um editor de texto que formata e gera PDFs. A formatação é feita por software comum: o mesmo texto, com o mesmo modelo, gera sempre o mesmo documento. Ele foi pensado para quem escreve com IA, e aceita uma IA conectada se você quiser.',
   },
   {
-    q: 'O que significa “traga sua própria chave”?',
-    a: 'Você cria uma chave de API na sua conta do provedor de IA (hoje, a Anthropic) e a informa no MarkDocs. O app usa essa chave para conversar diretamente com o provedor, e o consumo é cobrado na sua conta, conforme o uso.',
+    q: 'Com quais IAs ele funciona?',
+    a: 'Com o texto de qualquer uma. Copie a resposta do ChatGPT, do Claude, do Gemini ou de outra e cole num documento. Para usar a IA dentro do app, a conexão hoje é com a Anthropic, que oferece os modelos Claude.',
+  },
+  {
+    q: 'O que eu perco se não conectar nenhuma IA?',
+    a: 'Só os pedidos de texto feitos dentro do app, como gerar uma minuta ou alterar um trecho selecionado. Editor, papel timbrado, modelos, versões e PDF funcionam do mesmo jeito.',
+  },
+  {
+    q: 'Preciso saber markdown?',
+    a: 'Não. Markdown é o nome do formato em que as IAs já escrevem: texto puro, com símbolos que marcam títulos, listas e destaques. O MarkDocs lê esses símbolos por você, e dá para editar tudo como texto formatado.',
+  },
+  {
+    q: 'Posso usar o papel timbrado da minha organização?',
+    a: 'Sim. Você adiciona o timbre uma vez, salva o modelo e ele passa a ser aplicado em todos os documentos novos, em todas as páginas.',
   },
   {
     q: 'Meus documentos passam por algum servidor do MarkDocs?',
-    a: 'Não. Os documentos ficam no seu dispositivo. Quando você conversa com o agente, o texto necessário é enviado diretamente ao provedor de IA que você escolheu.',
-  },
-  {
-    q: 'Posso usar o papel timbrado do meu escritório?',
-    a: 'Sim. O modelo Documento de negócio aplica timbre institucional — logotipo, cabeçalho, rodapé e cor — em todas as páginas do PDF.',
-  },
-  {
-    q: 'Funciona sem internet?',
-    a: 'Editar documentos e compor o PDF acontece no seu dispositivo. A conexão só é necessária para conversar com a IA.',
+    a: 'Não. Os documentos ficam no seu dispositivo. Se você conectar uma IA, o texto necessário para cada pedido vai direto ao fornecedor que você escolheu.',
   },
   {
     q: 'O que acontece quando o ano de atualizações termina?',
@@ -36,7 +40,7 @@ const faq = [
 <section class="section faq" id="perguntas">
   <div class="container faq-grid">
     <header class="section-head reveal">
-      <p class="label section-index">07 · Perguntas</p>
+      <p class="label section-index">08 · Perguntas</p>
       <h2 class="h2">Perguntas frequentes</h2>
       <p class="muted">
         Outra dúvida? Escreva para <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.

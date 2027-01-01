@@ -99,3 +99,14 @@ export function IconButton({
     </span>
   );
 }
+
+/** Miniatura genérica de um documento. */
+export const Paper = () => (
+  <span className={s.paper}>
+    <i />
+    <i />
+    <i />
+    <i />
+    <i />
+  </span>
+);

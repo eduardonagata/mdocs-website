@@ -10,7 +10,8 @@ import { DOC_NAME, contractMarkdown } from './document';
 import { IconButton, Segmented } from './controls';
 import Sidebar from './Sidebar';
 import FormatPanel from './FormatPanel';
-import { ChatPanel, ChatView, HomeView } from './Conversation';
+import { ChatPanel } from './Conversation';
+import Library from './Library';
 import { MarkdownEditor, PdfView, Reader } from './DocumentViews';
 import {
   ChatIcon,
@@ -24,7 +25,6 @@ import {
   GearIcon,
   HistoryIcon,
   InfoIcon,
-  LeftIcon,
   PencilIcon,
   PinIcon,
   PrintIcon,
@@ -46,7 +46,8 @@ export default function AppWindow({ state, compact }: { state: DemoState; compac
   const blocks = useMemo(() => parseBlocks(contractMarkdown(state.text)), [state.text]);
 
   const { view, split, panel } = state;
-  const inDoc = view === 'document' || view === 'markdown' || view === 'pdf';
+  const inDoc = view !== 'library';
+  const title = state.pasted ? DOC_NAME : 'Sem título';
   const showPdf = view === 'pdf' || split;
   // A janela compacta nunca fixa a lateral: o espaço é do documento.
   const sidebar = compact && state.sidebar === 'pinned' ? 'closed' : state.sidebar;
@@ -55,7 +56,7 @@ export default function AppWindow({ state, compact }: { state: DemoState; compac
     <div
       className={s.window}
       data-sidebar={sidebar}
-      data-view={inDoc ? view : 'home'}
+      data-view={view}
       data-split={split || undefined}
       data-panel={panel ?? undefined}
       data-quiet={state.quiet || undefined}
@@ -63,11 +64,14 @@ export default function AppWindow({ state, compact }: { state: DemoState; compac
     >
       <div className={s.workspace}>
         <div className={s.content}>
-          {view === 'home' && <HomeView state={state} />}
-          {view === 'chat' && <ChatView state={state} />}
+          {view === 'library' && <Library />}
           {inDoc && view !== 'pdf' && (
             <div className={s.textPane} key={view}>
-              {view === 'markdown' ? <MarkdownEditor blocks={marked} st={state} /> : <Reader blocks={marked} st={state} />}
+              {view === 'markdown' ? (
+                <MarkdownEditor blocks={state.pasted ? marked : []} st={state} />
+              ) : (
+                <Reader blocks={marked} st={state} />
+              )}
             </div>
           )}
           {showPdf && (
@@ -79,21 +83,20 @@ export default function AppWindow({ state, compact }: { state: DemoState; compac
 
         <header className={s.bar}>
           <div className={s.title}>
-            {view === 'chat' && <LeftIcon />}
-            <span>{view === 'home' ? 'Início' : view === 'chat' ? 'Minuta de locação' : DOC_NAME}</span>
+            <span>{inDoc ? title : 'Documentos'}</span>
             {inDoc && <DownIcon />}
           </div>
-          {inDoc && (
+          {view !== 'library' && (
             <Segmented
               target="mode"
-              value={view as (typeof MODES)[number]['id']}
+              value={view}
               items={[...MODES]}
               className={s.segMode}
             />
           )}
           <div className={s.tools}>
-            {view === 'chat' && (
-              <IconButton>
+            {!inDoc && compact && (
+              <IconButton target="new">
                 <ComposeIcon />
               </IconButton>
             )}
@@ -125,7 +128,12 @@ export default function AppWindow({ state, compact }: { state: DemoState; compac
         )}
       </div>
 
-      <Sidebar mode={sidebar} view={view} hasDoc={state.hasDoc} />
+      <Sidebar
+        mode={sidebar}
+        view={view}
+        title={state.hasDoc ? title : null}
+        newTarget={compact ? undefined : 'new'}
+      />
 
       <div className={s.corner}>
         <span className={s.lights}>

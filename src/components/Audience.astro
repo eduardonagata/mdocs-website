@@ -1,0 +1,110 @@
+---
+import A4Page from '../react/a4/A4Page';
+import { templateStyle } from '../react/demo/document';
+import { parseBlocks } from '../lib/markdown';
+import { DOCUMENTS } from '../data/documents';
+
+// O mesmo modelo para todos, com corpo maior para continuar legível em miniatura.
+const office = templateStyle('office');
+const style = {
+  ...office,
+  bodySize: 17,
+  h1: { ...office.h1, size: 25 },
+  h2: { ...office.h2, size: 18 },
+};
+---
+
+<section class="section audience" id="para-quem">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <p class="label section-index">03 · Para quem</p>
+      <h2 class="h2">
+        Para quem escreve com IA
+        <span class="paper-voice">e assina embaixo.</span>
+      </h2>
+      <p class="lead">
+        Advogados, corretores, consultores, contadores, gestores públicos e privados. Profissionais que usam IA todos os
+        dias e precisam entregar o resultado como documento formal, bem apresentado e no padrão da casa.
+      </p>
+    </header>
+  </div>
+
+  <ul class="sheets reveal" aria-label="Exemplos de documentos com a mesma formatação">
+    {
+      DOCUMENTS.map((d) => (
+        <li>
+          <div class="sheet">
+            <A4Page style={style} blocks={parseBlocks(d.markdown)} signatures={d.signature && [d.signature]} ariaHidden />
+          </div>
+          <span>{d.type}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="same reveal">Cinco documentos, um só modelo. O timbre, as margens e os estilos são aplicados sozinhos.</p>
+</section>
+
+<style>
+  .audience {
+    overflow: clip;
+  }
+
+  .paper-voice {
+    display: block;
+  }
+
+  .sheets {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 26px);
+    max-width: 1440px;
+    margin: var(--space-8) auto 0;
+    padding-inline: var(--gutter);
+  }
+
+  .sheets li {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+
+  .sheets span {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .sheet {
+    width: 100%;
+    box-shadow: var(--shadow-sheet);
+  }
+
+  .same {
+    margin: var(--space-6) auto 0;
+    padding-inline: var(--gutter);
+    text-align: center;
+    color: var(--ink-3);
+    text-wrap: balance;
+  }
+
+  /* Em telas estreitas, as folhas viram uma fileira que rola */
+  @media (max-width: 860px) {
+    .sheets {
+      grid-template-columns: repeat(5, 64vw);
+      justify-content: start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+      padding-block: 8px 24px;
+    }
+    .sheets::-webkit-scrollbar {
+      display: none;
+    }
+    .sheets li {
+      scroll-snap-align: start;
+    }
+  }
+</style>

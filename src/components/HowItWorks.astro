@@ -2,32 +2,26 @@
 const stations = [
   {
     n: '01',
-    title: 'Conversa',
-    text: 'Você descreve o documento; o agente redige.',
-    visual: 'chat',
-  },
-  {
-    n: '02',
-    title: 'Markdown',
-    text: 'O texto fica no formato nativo da IA: leve, legível, econômico.',
+    title: 'Texto',
+    text: 'Colado da sua IA ou digitado por você. É texto puro: só conteúdo, sem formatação para atrapalhar.',
     visual: 'md',
   },
   {
-    n: '03',
-    title: 'Blocos',
-    text: 'O markdown é decomposto em títulos, parágrafos, listas e ênfases.',
+    n: '02',
+    title: 'Estrutura',
+    text: 'O MarkDocs separa o que é título, parágrafo, lista e destaque.',
     visual: 'blocks',
   },
   {
-    n: '04',
+    n: '03',
     title: 'Modelo',
-    text: 'Cada tipo de bloco recebe a regra definida no modelo do documento.',
+    text: 'Cada elemento recebe a regra do modelo da sua organização.',
     visual: 'rules',
   },
   {
-    n: '05',
-    title: 'Typst → PDF',
-    text: 'O motor compõe a página: A4, margens, timbre, paginação.',
+    n: '04',
+    title: 'PDF',
+    text: 'O motor tipográfico Typst compõe a página: A4, margens, timbre e numeração.',
     visual: 'page',
   },
 ];
@@ -46,12 +40,12 @@ const principles = [
   {
     k: 'Consistência',
     title: 'Menos efeitos, de propósito.',
-    text: 'Cada elemento do markdown corresponde a um elemento tipográfico. Trocamos a liberdade de um editor de texto pela hierarquia impecável que documentos formais exigem.',
+    text: 'Cada elemento do texto corresponde a um elemento da página. Há menos botões do que num editor comum, e todo documento sai com a mesma hierarquia.',
   },
   {
     k: 'Durabilidade',
     title: 'Modelos descritos em dados.',
-    text: 'Os modelos são declarativos e independentes da sintaxe do motor. Atualizações do Typst não quebram documentos antigos; só ampliam o que os novos podem fazer.',
+    text: 'Os modelos são declarativos e independentes da sintaxe do motor. Atualizar o motor não quebra documentos antigos; só amplia o que os novos podem fazer.',
   },
 ];
 ---
@@ -59,15 +53,14 @@ const principles = [
 <section class="section how" id="como-funciona">
   <div class="container">
     <header class="section-head reveal">
-      <p class="label section-index">03 · Como funciona</p>
+      <p class="label section-index">04 · Como funciona</p>
       <h2 class="h2">
-        Uma linha de composição.
-        <span class="paper-voice">Previsível por projeto.</span>
+        A IA escreve.
+        <span class="paper-voice">O software compõe.</span>
       </h2>
       <p class="lead">
-        O MarkDocs não tenta adivinhar a formatação. Ele decompõe o markdown nos blocos que o constituem e aplica a
-        cada tipo de bloco a regra que você definiu — sempre da mesma forma. Você não precisa saber markdown; só o
-        agente precisa.
+        Nenhuma IA participa da formatação. O MarkDocs lê a estrutura do texto e aplica a cada elemento a regra que você
+        definiu, sempre da mesma forma. É software previsível: nada é adivinhado e nada muda de uma exportação para outra.
       </p>
     </header>
 
@@ -76,12 +69,6 @@ const principles = [
         stations.map((s, i) => (
           <li class="station" style={`--reveal-delay:${i * 80}ms`}>
             <div class="visual" aria-hidden="true" data-v={s.visual}>
-              {s.visual === 'chat' && (
-                <div class="v-chat">
-                  <span class="bubble bubble--me">Redija um contrato de locação…</span>
-                  <span class="bubble">Pronto. Contrato redigido.</span>
-                </div>
-              )}
               {s.visual === 'md' && (
                 <div class="v-md">
                   <span>
@@ -121,11 +108,11 @@ const principles = [
               {s.visual === 'rules' && (
                 <dl class="v-rules">
                   <dt>título 1</dt>
-                  <dd>16 pt · versais · centro</dd>
+                  <dd>22 pt · à esquerda</dd>
                   <dt>título 2</dt>
-                  <dd>11 pt · versais</dd>
+                  <dd>14 pt · negrito</dd>
                   <dt>parágrafo</dt>
-                  <dd>11 pt · justificado</dd>
+                  <dd>12 pt · justificado</dd>
                 </dl>
               )}
               {s.visual === 'page' && (
@@ -171,7 +158,7 @@ const principles = [
   .line {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     margin-top: var(--space-8);
     position: relative;
@@ -224,27 +211,6 @@ const principles = [
   }
 
   /* visuais */
-  .v-chat {
-    display: grid;
-    gap: 8px;
-    width: 82%;
-    font-size: 11px;
-    line-height: 1.35;
-  }
-  .bubble {
-    justify-self: start;
-    padding: 6px 9px;
-    border-radius: 10px 10px 10px 3px;
-    background: var(--paper-2);
-    color: var(--ink-2);
-  }
-  .bubble--me {
-    justify-self: end;
-    border-radius: 10px 10px 3px 10px;
-    background: var(--metal-800);
-    color: #e6ebf1;
-  }
-
   .v-md {
     display: grid;
     width: 84%;
@@ -378,7 +344,6 @@ const principles = [
       height: 104px;
       margin-right: 0;
     }
-    .v-chat,
     .v-md,
     .v-rules {
       transform: scale(0.8);
@@ -400,12 +365,23 @@ const principles = [
     .line::before {
       left: 48px;
     }
-    .v-chat {
-      transform: scale(0.62);
-    }
-    .v-md,
-    .v-rules {
+    .v-md {
       transform: scale(0.66);
+    }
+    .v-blocks {
+      gap: 7px;
+      transform: scale(0.8);
+    }
+    .v-rules {
+      grid-template-columns: 1fr;
+      gap: 9px;
+      width: auto;
+      font-size: 7.5px;
+      white-space: nowrap;
+      transform: none;
+    }
+    .v-rules dt {
+      display: none;
     }
     .principles {
       grid-template-columns: 1fr;

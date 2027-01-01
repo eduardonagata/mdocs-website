@@ -1,6 +1,6 @@
 /**
- * Conteúdo de exemplo usado no site: um contrato de locação redigido pelo
- * agente em markdown (o mesmo exemplo das capturas do app).
+ * Conteúdo de exemplo usado no site: um contrato de locação em markdown,
+ * como uma IA o escreveria.
  */
 
 /** Versão curta — cabe em uma página no herói do site. */

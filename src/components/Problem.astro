@@ -1,17 +1,17 @@
 ---
 import A4Page from '../react/a4/A4Page';
-import { REFINED_STYLE } from '../react/a4/docStyle';
+import { HERO_STYLE } from '../react/a4/docStyle';
 import { parseBlocks } from '../lib/markdown';
 import { FULL_MARKDOWN } from '../data/contract';
 
 const blocks = parseBlocks(FULL_MARKDOWN);
 
 const today = [
-  'Pedir o texto à IA',
-  'Copiar e colar no editor de texto',
+  'Colar o texto',
   'Apagar cada # e cada ** à mão',
   'Reaplicar fontes, corpos e estilos',
-  'Acertar margens e encaixar o timbre',
+  'Acertar as margens e a numeração',
+  'Encaixar o papel timbrado',
   'Exportar o PDF',
 ];
 ---
@@ -21,13 +21,12 @@ const today = [
     <header class="section-head reveal">
       <p class="label section-index">01 · O problema</p>
       <h2 class="h2">
-        A IA pensa em markdown.
-        <span class="paper-voice">Documentos formais, não.</span>
+        A IA entrega o texto.
+        <span class="paper-voice">O documento ainda é com você.</span>
       </h2>
       <p class="lead">
-        Markdown é o formato nativo da IA: leve, estruturado, econômico em tokens e fácil de revisar. Mas contratos,
-        pareceres e propostas precisam de A4, margens, timbre e uma hierarquia tipográfica consistente. Entre um e
-        outro, sobra trabalho manual — e ele recomeça a cada revisão.
+        O rascunho fica pronto em segundos. Depois vem o resto: apagar símbolos, acertar fontes e margens, encaixar o
+        timbre, conferir a numeração das páginas. E tudo recomeça quando o texto muda.
       </p>
     </header>
 
@@ -73,7 +72,7 @@ const today = [
           }
           <li class="loop">
             <span class="n mono">↻</span>
-            A IA revisou o texto? Repita tudo.
+            O texto mudou? Repita tudo.
           </li>
         </ol>
       </article>
@@ -91,14 +90,14 @@ const today = [
             <span class="crop-mark crop-mark--tr"></span>
             <span class="crop-mark crop-mark--bl"></span>
             <span class="crop-mark crop-mark--br"></span>
-            <A4Page style={REFINED_STYLE} blocks={blocks} pageNumber={1} pageCount={2} ariaHidden />
+            <A4Page style={HERO_STYLE} blocks={blocks} pageNumber={1} pageCount={2} ariaHidden />
           </div>
         </div>
 
         <ol class="steps steps--md">
           <li>
             <span class="n mono">01</span>
-            Peça o documento ao agente
+            Cole o texto
           </li>
           <li>
             <span class="n mono">02</span>
@@ -106,7 +105,7 @@ const today = [
           </li>
           <li class="loop">
             <span class="n mono">↻</span>
-            A IA revisou o texto? O PDF já foi recomposto.
+            O texto mudou? O PDF já se recompôs.
           </li>
         </ol>
       </article>
@@ -115,6 +114,10 @@ const today = [
 </section>
 
 <style>
+  .h2 .paper-voice {
+    display: block;
+  }
+
   .problem {
     padding-top: clamp(56px, 6vw, 96px);
   }

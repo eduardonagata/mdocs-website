@@ -1,0 +1,461 @@
+---
+/**
+ * A IA como energia elétrica: o aparelho é o MarkDocs, e funciona sem ela.
+ * O interruptor é só CSS (`:has`), sem JavaScript.
+ */
+import AppIcon from '../react/AppIcon';
+
+const always = [
+  'Colar, escrever e organizar textos',
+  'Papel timbrado e modelos',
+  'PDF em A4, pronto para imprimir',
+  'Versões e comparação',
+];
+
+const connected = ['Gerar a primeira minuta', 'Alterar um trecho selecionado', 'Tirar dúvidas sobre o documento'];
+
+const points = [
+  {
+    k: 'Direto',
+    title: 'Sem servidor nosso no meio.',
+    text: 'Cada pedido sai do seu dispositivo e vai direto ao fornecedor da IA. Os documentos continuam no seu disco.',
+  },
+  {
+    k: 'Na sua conta',
+    title: 'Você paga o que consumir.',
+    text: 'A chave é sua e a cobrança vem do fornecedor, conforme o uso. Não revendemos mensagens nem embutimos assinatura no preço.',
+  },
+  {
+    k: 'Ao seu comando',
+    title: 'Ela propõe, você aprova.',
+    text: 'A IA só trabalha quando você pede. Toda mudança aparece marcada no texto antes de entrar no documento.',
+  },
+];
+---
+
+<section class="section connect" id="sua-ia">
+  <div class="brushed" aria-hidden="true"></div>
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="label section-index">06 · Sua IA</p>
+      <h2 class="h2">
+        Ligue a IA
+        <span class="paper-voice">como quem liga na tomada.</span>
+      </h2>
+      <p class="lead">
+        O MarkDocs é o aparelho, e funciona inteiro sem ela. Se quiser gerar e revisar textos dentro do editor, conecte a
+        sua chave de API. A IA vem do fornecedor, como a energia vem da rede.
+      </p>
+    </header>
+
+    <div class="circuit reveal">
+      <article class="unit">
+        <header>
+          <AppIcon size={42} grain={0.14} />
+          <div>
+            <h3>MarkDocs</h3>
+            <p class="mono">funciona sempre</p>
+          </div>
+        </header>
+        <ul>
+          {always.map((t) => <li>{t}</li>)}
+        </ul>
+      </article>
+
+      <div class="link">
+        <div class="plug-box">
+          <svg viewBox="0 0 260 96" class="plug" aria-hidden="true">
+            <!-- fio da rede até a tomada -->
+            <path class="mains" d="M196 48h64"></path>
+            <path class="current" d="M196 48h64"></path>
+            <!-- plugue, com o fio que vem do aparelho -->
+            <g class="plug-body">
+              <path class="cord" d="M-60 48H84"></path>
+              <path class="current" d="M-60 48H84"></path>
+              <path class="pins" d="M140 36h19M140 48h19M140 60h19"></path>
+              <path class="shell" d="M84 42h8c6-12 14-18 26-18h16a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-16c-12 0-20-6-26-18h-8z"
+              ></path>
+              <path class="grip" d="M116 34v28M124 34v28"></path>
+            </g>
+            <!-- espelho da tomada, visto de lado -->
+            <path class="wall" d="M176 8h14a6 6 0 0 1 6 6v68a6 6 0 0 1-6 6h-14z"></path>
+          </svg>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" role="switch" checked />
+          <span class="track" aria-hidden="true"><i></i></span>
+          Chave de API
+        </label>
+        <p class="state state--on">Conectada à Anthropic, com os modelos Claude.</p>
+        <p class="state state--off">Desconectada. O MarkDocs continua funcionando.</p>
+      </div>
+
+      <article class="unit unit--ai">
+        <header>
+          <!-- tomada brasileira, de frente -->
+          <svg viewBox="0 0 42 42" class="socket" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="41" height="41" rx="10"></rect>
+            <path d="M13.5 10.5h15L36 21l-7.5 10.5h-15L6 21z"></path>
+            <circle cx="14.5" cy="20" r="1.9"></circle>
+            <circle cx="21" cy="23.2" r="1.9"></circle>
+            <circle cx="27.5" cy="20" r="1.9"></circle>
+          </svg>
+          <div>
+            <h3>Sua IA</h3>
+            <p class="mono">opcional</p>
+          </div>
+        </header>
+        <ul>
+          {connected.map((t) => <li>{t}</li>)}
+        </ul>
+      </article>
+    </div>
+
+    <div class="points">
+      {
+        points.map((p, i) => (
+          <article class="point reveal" style={`--reveal-delay:${i * 80}ms`}>
+            <p class="label">{p.k}</p>
+            <h3 class="h3">{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .connect {
+    --ink-1: #eef1f5;
+    --ink-2: #b9c1cc;
+    --ink-3: #8f99a8;
+    --line: rgb(255 255 255 / 0.09);
+    --line-strong: rgb(255 255 255 / 0.16);
+    --glow: #a9c6ef;
+    background: linear-gradient(175deg, #20252d 0%, #171a20 100%);
+    color: var(--ink-1);
+    overflow: hidden;
+  }
+
+  .brushed {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 0%, rgb(159 184 220 / 0.1), transparent 70%),
+      repeating-linear-gradient(118deg, rgb(255 255 255 / 0.014) 0 1px, transparent 1px 4px);
+    pointer-events: none;
+  }
+
+  .connect .container {
+    position: relative;
+  }
+
+  .connect .h2 {
+    color: var(--ink-1);
+  }
+
+  .connect .h2 .paper-voice {
+    display: block;
+    color: var(--steel-on-dark);
+  }
+
+  /* ── O circuito ──────────────────────────────────────────── */
+  .circuit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr);
+    align-items: center;
+    margin-top: var(--space-8);
+  }
+
+  .unit {
+    align-self: stretch;
+    padding: 26px 28px 28px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.035));
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      inset 0 1px 0 rgb(255 255 255 / 0.1);
+    transition: opacity 420ms var(--ease-out);
+  }
+
+  .unit header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .unit h3 {
+    font-size: 1.15rem;
+    font-weight: 640;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .unit header p {
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  .unit ul {
+    list-style: none;
+    display: grid;
+  }
+
+  .unit li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.97rem;
+    color: var(--ink-2);
+  }
+
+  .unit li:last-child {
+    padding-bottom: 0;
+  }
+
+  .socket {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: var(--ink-3);
+    transition: stroke 420ms var(--ease-out);
+  }
+
+  .socket rect {
+    fill: rgb(255 255 255 / 0.06);
+  }
+
+  .socket circle {
+    fill: currentColor;
+    stroke: none;
+    color: var(--ink-3);
+  }
+
+  /* ── Plugue e tomada ─────────────────────────────────────── */
+  .link {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .plug {
+    width: 260px;
+    overflow: hidden;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cord,
+  .mains {
+    stroke: #5a6473;
+    stroke-width: 3;
+  }
+
+  .shell {
+    fill: #323945;
+    stroke: #6f7d90;
+    stroke-width: 1.4;
+  }
+
+  .grip {
+    stroke: #6f7d90;
+    stroke-width: 1.4;
+  }
+
+  .pins {
+    stroke: #c3cad4;
+    stroke-width: 3.4;
+    stroke-linecap: butt;
+  }
+
+  .wall {
+    fill: #dee4eb;
+    stroke: #fff;
+    stroke-width: 1;
+  }
+
+  .plug-body {
+    transition: transform 520ms cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  /* corrente correndo pelo fio, da tomada para o aparelho */
+  .current {
+    stroke: var(--glow);
+    stroke-width: 3;
+    stroke-dasharray: 5 15;
+    opacity: 0;
+    animation: current 900ms linear infinite;
+    transition: opacity 300ms ease;
+  }
+
+  @keyframes current {
+    to {
+      stroke-dashoffset: 20;
+    }
+  }
+
+  .toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 10px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .toggle input:focus-visible + .track {
+    outline: 2px solid var(--glow);
+    outline-offset: 3px;
+  }
+
+  .track {
+    position: relative;
+    width: 46px;
+    height: 24px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    transition: background-color 300ms ease;
+  }
+
+  .track i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 27px;
+    height: 18px;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.5);
+    transition: transform 340ms cubic-bezier(0.3, 1.25, 0.4, 1);
+  }
+
+  .state {
+    max-width: 220px;
+    min-height: 3em;
+    margin-top: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+    text-wrap: balance;
+  }
+
+  .state--on {
+    display: none;
+  }
+
+  .circuit:has(input:not(:checked)) .unit--ai {
+    opacity: 0.36;
+  }
+
+  .circuit:has(input:checked) .state--on {
+    display: block;
+  }
+
+  .circuit:has(input:checked) .state--off {
+    display: none;
+  }
+
+  .circuit:has(input:checked) .plug-body {
+    transform: translateX(35px);
+  }
+
+  .circuit:has(input:checked) .current {
+    opacity: 1;
+    transition-delay: 420ms;
+  }
+
+  .circuit:has(input:checked) .track {
+    background: #5b7fb4;
+  }
+
+  .circuit:has(input:checked) .track i {
+    transform: translateX(13px);
+  }
+
+  .circuit:has(input:checked) .socket {
+    stroke: var(--glow);
+  }
+
+  /* ── Pontos ──────────────────────────────────────────────── */
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-7);
+    margin-top: var(--space-8);
+  }
+
+  .point {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .point p:last-child {
+    color: var(--ink-2);
+    font-size: 0.97rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 940px) {
+    .circuit {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 520px;
+      margin-inline: auto;
+      gap: 20px;
+    }
+    .state {
+      min-height: 0;
+    }
+    /* o aparelho fica em cima e a tomada embaixo: o plugue aponta para ela */
+    .link {
+      grid-template-columns: 74px 1fr;
+      justify-items: start;
+      align-items: center;
+      column-gap: 18px;
+      text-align: left;
+    }
+    .plug-box {
+      position: relative;
+      grid-row: 1 / 3;
+      width: 74px;
+      height: 200px;
+      margin-block: -20px;
+    }
+    .plug {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      max-width: none;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+    .toggle {
+      align-self: end;
+      margin-top: 0;
+    }
+    .state {
+      align-self: start;
+      max-width: none;
+    }
+    .points {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+</style>
